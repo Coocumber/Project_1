@@ -75,7 +75,7 @@ Environment Interface::input_env_data()
                 break;
         }
     }
-    return Environment();
+    return environment;
 }
 
 Task_param Interface::input_task_param_data()
