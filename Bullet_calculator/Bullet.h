@@ -10,7 +10,7 @@ struct Bullet
 public:
     double mass;                  // масса пули в мг
     std::string form_name;        // возможна замена на name
-    double ballistic_coefficient; // баллистичесаий коэффициент (БК)
+    double ballistic_coefficient = 0; // G1 БК в lb/in^2; 0 = без сопротивления воздуха
     maths::vec3 coordinates;      // координата пули в данный момент времени
     maths::vec3 velocity;         // координаты пули в полёте x, y, z
     // Полёт вдоль oX, oY || g  и направлен вверх, oZ вправо по направлению полёта пули
