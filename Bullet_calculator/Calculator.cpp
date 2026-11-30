@@ -41,6 +41,10 @@ Target Calculator::process_bullet_motion(double dt)
     State prev = state;
     double t = 0;
 
+    State d0 = derivatives(0, state, environment.g, k, mass_kg, wind);
+    std::cout << "acc: " << d0.velocity.x << " " << d0.velocity.y << " "
+          << d0.velocity.z << "\n";
+
    while (state.coordinates.y >= 0 && state.coordinates.x <= D)
     {
         prev = state;
