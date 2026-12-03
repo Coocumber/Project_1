@@ -47,7 +47,7 @@ Environment Interface::input_env_data()
     Environment environment;
     int choice; 
     std::cout << "\nChoose one environment:\n"
-            << "1: Environment 1:\n PEEEEVO\n"<<"wind speed= 12 m/s,"<<'\n'<<"wind direction= 67"<<'\n'<<"g = 9.81"<<'\n';
+            << "1: Environment 1:\n Enviroment1\n"<<"wind speed= 12 m/s,"<<'\n'<<"g = 9.81"<<'\n';
     bool isRunning = true;  
     while (isRunning) 
     {
@@ -63,7 +63,20 @@ Environment Interface::input_env_data()
         {
             case 1:
                 std::cout << "You chose Environment 1\n";
-                environment.name = "PEEEEVO";
+                environment.name = "Environment 1";
+                std::cout<<"Enter wind direction: "<<'\n';
+                while (true)
+                {
+                    std::cout << "Wind direction = ";
+                    if ((std::cin >> environment.wind_direction)) {
+                        break; 
+                    } 
+                    else {
+                        std::cout << "Error: Please enter a valid number!" << std::endl;
+                        std::cin.clear(); 
+                        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    }
+                }
                 environment.g = 9.81;
                 environment.wind_speed = 12;
                 environment.wind_direction = 67;
