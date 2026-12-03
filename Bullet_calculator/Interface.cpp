@@ -11,7 +11,7 @@ Bullet Interface::input_bullet_data()
     
     while (true)
     {
-        std::cout<< "Mass bullet = ";
+        std::cout<< "Mass bullet (mg) = ";
         if ((std::cin >> bullet.mass)&& bullet.mass > 0) {
             break; 
         } 
@@ -47,7 +47,7 @@ Environment Interface::input_env_data()
     Environment environment;
     int choice; 
     std::cout << "\nChoose one environment:\n"
-            << "1: Environment 1:\n PEEEEVO\n"<<"wind speed= 12 m/s,"<<'\n'<<"wind direction= 67"<<'\n'<<"g = 9.81"<<'\n';
+            << "1: Environment 1:\n Enviroment1\n"<<"wind speed= 12 m/s,"<<'\n'<<"g = 9.81"<<'\n';
     bool isRunning = true;  
     while (isRunning) 
     {
@@ -63,10 +63,22 @@ Environment Interface::input_env_data()
         {
             case 1:
                 std::cout << "You chose Environment 1\n";
-                environment.name = "PEEEEVO";
+                environment.name = "Environment 1";
+                std::cout<<"Enter wind direction: "<<'\n';
+                while (true)
+                {
+                    std::cout << "Wind direction = ";
+                    if ((std::cin >> environment.wind_direction)) {
+                        break; 
+                    } 
+                    else {
+                        std::cout << "Error: Please enter a valid number!" << std::endl;
+                        std::cin.clear(); 
+                        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                    }
+                }
                 environment.g = 9.81;
                 environment.wind_speed = 12;
-                environment.wind_direction = 67;
                 isRunning = false;
                 break;
             default:
@@ -87,7 +99,7 @@ Task_param Interface::input_task_param_data()
     
     while (true)
     {
-        std::cout<< "Start speed = ";
+        std::cout<< "Start speed (m/s) = ";
         if ((std::cin >> task_param.start_speed)&& task_param.start_speed > 0) {
             break; 
         } 
@@ -100,7 +112,7 @@ Task_param Interface::input_task_param_data()
     }
     while (true)
     {
-        std::cout<< "Angle = ";
+        std::cout<< "Angle (°) = ";
         if ((std::cin >> task_param.angle)&& (task_param.angle > 0)&& (task_param.angle < 180)) {
             break; 
         } 
