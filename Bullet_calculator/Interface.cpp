@@ -79,7 +79,6 @@ Environment Interface::input_env_data()
                 }
                 environment.g = 9.81;
                 environment.wind_speed = 12;
-                environment.wind_direction = 67;
                 isRunning = false;
                 break;
             default:
